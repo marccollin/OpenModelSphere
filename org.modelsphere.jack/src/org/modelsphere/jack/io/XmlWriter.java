@@ -134,7 +134,7 @@ public class XmlWriter extends Writer {
             setMapping('\'', "&apos;"); // NOT LOCALIZABLE - HTML tag
             setMapping('\"', "&quot;"); // NOT LOCALIZABLE - HTML tag
 
-            // diacritical characters, such as ���.. (from 192 (a grave) to 255
+            // diacritical characters, such as éàô.. (from 192 (a grave) to 255
             // (y umlaut) )
             // &eacute; not always supported in XML
             for (int i = 192; i <= 255; i++) {

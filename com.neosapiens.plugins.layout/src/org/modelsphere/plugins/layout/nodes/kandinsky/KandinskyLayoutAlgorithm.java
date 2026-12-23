@@ -6,9 +6,9 @@
  * A Topology-Shape-Metrics Approach
  * 
  * Dissertation
- * der Fakult�t f�r Informations- und
+ * der Fakultät für Informations- und
  * Kognitionswissenschaften
- * der Eberhard-Karls-Universit�t T�ubingen
+ * der Eberhard-Karls-Universität Tübingen
  * zur Erlangung des Grades eines
  * Doktors der Naturwissenschaften
  * (Dr. rer. nat.)
@@ -17,7 +17,7 @@
  * Dipl.-Inform. Markus Eiglsperger
  * aus Wangen am Bodensee
  * 
- * T�bingen 2003
+ * Tübingen 2003
  * </pre>
  */
 package org.modelsphere.plugins.layout.nodes.kandinsky;

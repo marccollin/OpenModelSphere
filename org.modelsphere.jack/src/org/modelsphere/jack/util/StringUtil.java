@@ -373,9 +373,9 @@ public final class StringUtil implements Testable {
                 writer.write("&amp;"); // NOT LOCALIZABLE
             else if (token.equals("\""))
                 writer.write("&quot;"); // NOT LOCALIZABLE
-            else if (token.equals("�"))
+            else if (token.equals("©"))
                 writer.write("&copy;"); // NOT LOCALIZABLE
-            else if (token.equals("�"))
+            else if (token.equals("®"))
                 writer.write("&reg;"); // NOT LOCALIZABLE
             else
                 writer.write(token);

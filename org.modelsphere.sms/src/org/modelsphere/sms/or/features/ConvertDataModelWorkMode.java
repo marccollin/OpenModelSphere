@@ -367,7 +367,7 @@ final class ConvertDataModelWorkMode {
             }
             dbEnum1.close();
 
-            // Traiter les sous-mod�les
+            // Traiter les sous-modèles
             if (m_withSubModels) {
                 DbEnumeration enum2 = null;
                 enum2 = convertedModel.getComponents().elements(DbORDataModel.metaClass);
@@ -380,7 +380,7 @@ final class ConvertDataModelWorkMode {
         }
 
         /*
-         * Conversion des mod�les relationnels en mod�les conceptuels
+         * Conversion des modèles relationnels en modèles conceptuels
          */
         private void convertORRelationship(DbORDataModel model) throws DbException {
             List<DbORAssociation> assocOriginList = new ArrayList<>();
@@ -422,7 +422,7 @@ final class ConvertDataModelWorkMode {
 
             DbEnumeration dbEnum = null;
             dbEnum = model.getComponents().elements(DbORAssociation.metaClass);
-            //Les associations d'origines sont misent dans un array sinon on boucle sans fin en en cr�ant des nouvelles
+            //Les associations d'origines sont misent dans un array sinon on boucle sans fin en en créant des nouvelles
             while (dbEnum.hasMoreElements()) {
                 originAssoc = (DbORAssociation) dbEnum.nextElement();
                 srcClassifier = originAssoc.getFrontEnd().getClassifier();
@@ -455,13 +455,13 @@ final class ConvertDataModelWorkMode {
                 srcClassifier = originAssoc.getFrontEnd().getClassifier();
                 destClassifier = originAssoc.getBackEnd().getClassifier();
 
-                //les r�les associ�s
+                //les rôles associés
                 srcEnd = originAssoc.getFrontEnd();
                 dstEnd = originAssoc.getBackEnd();
                 srcBackMult = srcEnd.getMultiplicity();
                 destBackMult = dstEnd.getMultiplicity();
 
-                // cr�er une table d'association et deux arcs pour remplacer la DbORAssociation d'origine  
+                // créer une table d'association et deux arcs pour remplacer la DbORAssociation d'origine  
                 assocClassifier = AnyORObject.createERRelationship(model);
                 copyORAssociationValues(assocClassifier, originAssoc);
 
@@ -547,7 +547,7 @@ final class ConvertDataModelWorkMode {
             removeViewGOs(model);
             model.setIsConverted(Boolean.TRUE);
 
-            // Traiter les sous-mod�les
+            // Traiter les sous-modèles
             if ((m_withSubModels) && (getController().checkPoint())) {
                 DbEnumeration enum2 = null;
                 enum2 = model.getComponents().elements(DbORDataModel.metaClass);
@@ -570,7 +570,7 @@ final class ConvertDataModelWorkMode {
         } //end convertORRelationship
 
         /*
-         * Conversion des mod�les conceptuels en mod�les relationnels
+         * Conversion des modèles conceptuels en modèles relationnels
          */
         private void convertERRelationship(DbORDataModel model) throws DbException {
             DbORTable assocTable = null;
@@ -598,15 +598,15 @@ final class ConvertDataModelWorkMode {
                         convertTernaryAndMoreRelationship(assocTable);
                         getController().println();
                     } else
-                        //Association non li�e ou li�e incorrectement
-                        //??? est-ce qu'on ne devrait pas d�truire la table d'association ?
+                        //Association non liée ou liée incorrectement
+                        //??? est-ce qu'on ne devrait pas détruire la table d'association ?
                         assocTable.setIsAssociation(Boolean.FALSE);
                 }
             }
             dbEnum.close();
 
             model.setIsConverted(Boolean.TRUE);
-            // Traiter les sous-mod�les
+            // Traiter les sous-modèles
             if ((m_withSubModels) && (getController().checkPoint())) {
                 DbEnumeration enum2 = null;
                 enum2 = model.getComponents().elements(DbORDataModel.metaClass);
@@ -629,7 +629,7 @@ final class ConvertDataModelWorkMode {
         } //end convertERRelationship    
 
         /*
-         * Conversion des relations conceptuels BINAIRES dans un mod�le relationnel
+         * Conversion des relations conceptuels BINAIRES dans un modèle relationnel
          */
         private void convertBinaryRelationship(DbORTable assocTable) throws DbException {
             DbORAssociationEnd srcEnd = null;
@@ -863,7 +863,7 @@ final class ConvertDataModelWorkMode {
                     assocTableGo = (DbSMSClassifierGo) goEnum.nextElement();
                     DbSMSDiagram diagram = (DbSMSDiagram) assocTableGo
                             .getCompositeOfType(DbSMSDiagram.metaClass);
-                    //trouver les 2 tableGo associ�es
+                    //trouver les 2 tableGo associées
                     DbEnumeration assocGOEnum = null;
                     assocGOEnum = assocTableGo.getBackEndLineGos().elements(); //aucune FrontEndLineGos en ER normalement
                     while (assocGOEnum.hasMoreElements()) {
@@ -871,7 +871,7 @@ final class ConvertDataModelWorkMode {
                     }
                     assocGOEnum.close();
 
-                    //Les 2 arcs doivent �tre pr�sents
+                    //Les 2 arcs doivent être présents
                     if (arcsGOList.size() == 2) {
                         DbObject[] dbArcGOs = new DbObject[arcsGOList.size()];
                         for (int i = 0; i < dbArcGOs.length; i++) {
@@ -963,7 +963,7 @@ final class ConvertDataModelWorkMode {
                 DbORAssociationEnd dstFrontEnd = dstArc.getFrontEnd();
                 invertRoleValues(dstEnd, dstFrontEnd);
 
-                // les arcEnds(backEnds) devenus les associationEnd de la table d'intersection sont modifi�s
+                // les arcEnds(backEnds) devenus les associationEnd de la table d'intersection sont modifiés
                 srcEnd.setMultiplicity(SMSMultiplicity.getInstance(SMSMultiplicity.EXACTLY_ONE));
                 srcEnd.setNavigable(Boolean.TRUE);
                 srcFrontEnd.setNavigable(Boolean.FALSE);
@@ -1000,8 +1000,8 @@ final class ConvertDataModelWorkMode {
                     String dispName = getDisplayName(srcArc);
                     msg = MessageFormat.format(wMsgPKDependAddedOn, new Object[] { dispName });
                     getController().println(msg);
-                    // version 2.3 build 504 : il a �t� d�cid� de ne pas g�n�rer de cl� alternative lors de la conversion 
-                    // selon les anciennes r�gles de conversion.
+                    // version 2.3 build 504 : il a été décidé de ne pas générer de clé alternative lors de la conversion 
+                    // selon les anciennes règles de conversion.
                     /*
                      * DbORPrimaryUnique uniqueKey =
                      * (DbORPrimaryUnique)SMSToolkit.getToolkit(assocTable
@@ -1070,18 +1070,18 @@ final class ConvertDataModelWorkMode {
             }
 
             m_absorptionToDo = isTernaryAbsorptionNeeded(assocTabEndList);
-            if (m_absorptionToDo) {// Au moins une multiplicit� 1,1 ou 0,1 est pr�sente
-                // NOTE : Pour le moment on conserve les d�pendances seulement pour les relations binaires
-                // Les cas sp�cifiques qui pourraient d�roger de la r�gle d'int�grit� qui dit qu'une d�pendance 
-                // ne peut exister dans une relation ternaire pourront �tre analyser dans une autre version.
+            if (m_absorptionToDo) {// Au moins une multiplicité 1,1 ou 0,1 est présente
+                // NOTE : Pour le moment on conserve les dépendances seulement pour les relations binaires
+                // Les cas spécifiques qui pourraient déroger de la règle d'intégrité qui dit qu'une dépendance 
+                // ne peut exister dans une relation ternaire pourront être analyser dans une autre version.
 
-                //D�terminer la table enfant
+                //Déterminer la table enfant
                 for (int i = 0; i < dboEnds.length; i++) {
                     assocEnd = (DbORAssociationEnd) dboEnds[i];
                     endMult = assocEnd.getMultiplicity();
-                    // Ici on ne v�rifie pas si la table enfant est navigable. C'est moins significatif 
-                    //parce que de toute fa�on le r�sultat converti(absorb� ou non) red�fini tous les r�les 
-                    //et la navigabillt� est alors assign�e correctement.
+                    // Ici on ne vérifie pas si la table enfant est navigable. C'est moins significatif 
+                    //parce que de toute façon le résultat converti(absorbé ou non) redéfini tous les rôles 
+                    //et la navigabillté est alors assignée correctement.
                     if (m_childExactlyOneExist) {
                         if ((endMult.getValue() == SMSMultiplicity.EXACTLY_ONE)
                                 && (!childTableFound)) {
@@ -1118,7 +1118,7 @@ final class ConvertDataModelWorkMode {
                 }
                 pukEnum.close();
 
-                //D�placer les colonnes des asociations vers la table enfant
+                //Déplacer les colonnes des asociations vers la table enfant
                 DbEnumeration colEnum = assocTable.getComponents().elements();
                 while (colEnum.hasMoreElements()) {
                     DbObject dbo = colEnum.nextElement();
@@ -1134,7 +1134,7 @@ final class ConvertDataModelWorkMode {
                         msg = MessageFormat.format(wMsgAttribAbsorbed, new Object[] {
                                 ((DbORColumn) dbColumns[i]).getName(), childTable.getName() });
                         getController().println(msg);
-                        //Les attributs absorb�s dans une table optionnelle (0,1) ne peuvent �tre NON NULL
+                        //Les attributs absorbés dans une table optionnelle (0,1) ne peuvent être NON NULL
                         if ((childIsOptional) && (((DbORColumn) dbColumns[i]).isNull())) {
                             ((DbORColumn) dbColumns[i]).setNull(Boolean.TRUE);
                             getController().println(wMsgNullPosAttribute);
@@ -1143,11 +1143,11 @@ final class ConvertDataModelWorkMode {
                     SMSMove.move(dbColumns, childTable);
                 }
 
-                //Cr�er les nouvelles associations s�mantiques entre la table enfant et chaque table parent
+                //Créer les nouvelles associations sémantiques entre la table enfant et chaque table parent
                 parentWithAssoc = new Object[dboEnds.length - 1][2];
                 for (int i = 0, idx = 1; i < dboEnds.length; i++) {
                     DbORAssociationEnd parentEnd = (DbORAssociationEnd) dboEnds[i];
-                    // Non transfert des d�pendances existantes selon les r�gles d'int�grit�s
+                    // Non transfert des dépendances existantes selon les règles d'intégrités
                     DbEnumeration depEnum = parentEnd.getDependentConstraints().elements();
                     if (depEnum.hasMoreElements()) {
                         msg = MessageFormat.format(wMsgDependTernaryNOTKeeped,
@@ -1172,11 +1172,11 @@ final class ConvertDataModelWorkMode {
                     copyRoleValues(newChildEnd, childEnd);
                     newChildEnd.setNavigable(Boolean.TRUE);
 
-                    //D�terminer si ce r�le enfant aura une d�pendance primaire 
+                    //Déterminer si ce rôle enfant aura une dépendance primaire 
                     // mais seulement s'il est EXACTLY_ONE
-                    //Build 508 : Il a �t� d�cid� qu'aucune d�pendance ne serait cr��e pour les relations ternaires 
-                    //dans laquelle il y aurait un parent 1,1 ou 0,1. Ainsi on applique la m�me r�gle que si 
-                    // c'�taient plusieurs relations binaires
+                    //Build 508 : Il a été décidé qu'aucune dépendance ne serait créée pour les relations ternaires 
+                    //dans laquelle il y aurait un parent 1,1 ou 0,1. Ainsi on applique la même règle que si 
+                    // c'étaient plusieurs relations binaires
                     /*
                      * if(m_childExactlyOneExist){ if(!dependentEndFound){
                      * if((m_parentExactlyOneExist) && (parentMult.getValue() ==
@@ -1195,10 +1195,10 @@ final class ConvertDataModelWorkMode {
 
                 }//end for
 
-                // Appliquer la d�pendance primaire s'il y a lieu 
-                //Build 508 : Il a �t� d�cid� qu'aucune d�pendance ne serait cr��e pour les relations ternaires 
-                //dans laquelle il y aurait un parent 1,1 ou 0,1. Ainsi on applique la m�me r�gle que si 
-                // c'�taient plusieurs relations binaires
+                // Appliquer la dépendance primaire s'il y a lieu 
+                //Build 508 : Il a été décidé qu'aucune dépendance ne serait créée pour les relations ternaires 
+                //dans laquelle il y aurait un parent 1,1 ou 0,1. Ainsi on applique la même règle que si 
+                // c'étaient plusieurs relations binaires
                 /*
                  * if(dependentEndFound){ if (childPK == null){ DbORPrimaryUnique primaryKey =
                  * (DbORPrimaryUnique
@@ -1209,7 +1209,7 @@ final class ConvertDataModelWorkMode {
                  * endWithDependencie.addToDependentConstraints(childPK); } }
                  */
 
-                //Cr�er les nouvelles associations graphiques 
+                //Créer les nouvelles associations graphiques 
                 DbEnumeration childgoEnum = null;
                 childgoEnum = childTable.getClassifierGos().elements();
                 while (childgoEnum.hasMoreElements()) {
@@ -1217,8 +1217,8 @@ final class ConvertDataModelWorkMode {
                     DbSMSDiagram diagram = (DbSMSDiagram) childTableGo
                             .getCompositeOfType(DbSMSDiagram.metaClass);
 
-                    //LA TABLE D'ASSOCIATION GRAPHIQUE repr�sentant la s�mantique courante (assocTable)
-                    //via la liste des arcs li�s a la table enfant 
+                    //LA TABLE D'ASSOCIATION GRAPHIQUE représentant la sémantique courante (assocTable)
+                    //via la liste des arcs liés a la table enfant 
                     DbEnumeration childAssocGOEnum = null;
                     childAssocGOEnum = childTableGo.getFrontEndLineGos().elements();
                     while (childAssocGOEnum.hasMoreElements()) {
@@ -1237,8 +1237,8 @@ final class ConvertDataModelWorkMode {
                         }
                     }
 
-                    //LES TABLES GRAPHIQUES � lier � la table enfant 
-                    //via la liste des arcs li�s � la table d'association graphique trouv�e
+                    //LES TABLES GRAPHIQUES à lier à la table enfant 
+                    //via la liste des arcs liés à la table d'association graphique trouvée
                     if (assocTableGo != null) {
                         DbEnumeration assocGOEnum = null;
                         assocGOEnum = assocTableGo.getBackEndLineGos().elements();
@@ -1296,8 +1296,8 @@ final class ConvertDataModelWorkMode {
                     int nbDep = 0;
                     assocTableEnd = (DbORAssociationEnd) dboEnd;
 
-                    // Suppression obligatoires des d�pendances existantes puisque de nouvelles sont cr��es pour la table d'intersection
-                    // ces d�pendances �taient de toute fa�on erron�es selon les r�gles d'int�grit�s
+                    // Suppression obligatoires des dépendances existantes puisque de nouvelles sont créées pour la table d'intersection
+                    // ces dépendances étaient de toute façon erronées selon les règles d'intégrités
                     DbEnumeration depEnum = assocTableEnd.getDependentConstraints().elements();
                     while (depEnum.hasMoreElements()) {
                         key = (DbORPrimaryUnique) depEnum.nextElement();
@@ -1325,7 +1325,7 @@ final class ConvertDataModelWorkMode {
 
                 }//end for
 
-                // Cr�ation des d�pendances sur les r�les
+                // Création des dépendances sur les rôles
                 DbORPrimaryUnique primaryKey = (DbORPrimaryUnique) SMSToolkit
                         .getToolkit(assocTable).createDbObject(DbORPrimaryUnique.metaClass,
                                 assocTable, null);
@@ -1339,7 +1339,7 @@ final class ConvertDataModelWorkMode {
                         ((DbORAssociationEnd) assocEnds[i]).addToDependentConstraints(primaryKey);
                     }
                     getController().println(wMsgPKDependAll);
-                } else {//Au moins une multiplicit� 0,1 existe
+                } else {//Au moins une multiplicité 0,1 existe
                     DbObject[] assocEnds = new DbObject[assocTableEndList.size()];
                     for (int i = 0; i < assocEnds.length; i++) {
                         assocEnds[i] = (DbObject) assocTableEndList.get(i);
@@ -1428,7 +1428,7 @@ final class ConvertDataModelWorkMode {
         }//end isTernaryAbsorptionNeeded
 
         /*
-         * evalue si l'option d'absorption peut s'appliquer selon les multiplicit�s de la relation
+         * evalue si l'option d'absorption peut s'appliquer selon les multiplicités de la relation
          * binaire
          */
         private boolean isBinaryAbsorptionNeeded(SMSMultiplicity srcMult, SMSMultiplicity dstMult)
@@ -1440,7 +1440,7 @@ final class ConvertDataModelWorkMode {
             //Les deux maximales N
             if ((srcMult.isMaxN()) && (dstMult.isMaxN()))
                 return false;
-            //Les deux minimales 1 (le cas 1,N---1,N est trait� par la condition pr�c�dente)
+            //Les deux minimales 1 (le cas 1,N---1,N est traité par la condition précédente)
             if ((srcMult.isMin1()) && (dstMult.isMin1()))
                 return true;
             if ((srcMult.getValue() == SMSMultiplicity.EXACTLY_ONE)
@@ -1452,7 +1452,7 @@ final class ConvertDataModelWorkMode {
         }//end isBinaryAbsorptionNeeded
 
         /*
-         * retourne le nom � afficher dans les commentaires du worker (entre autre)
+         * retourne le nom à afficher dans les commentaires du worker (entre autre)
          */
         private String getDisplayName(DbObject dbo) throws DbException {
             String dboDisplayName = null;
@@ -1471,7 +1471,7 @@ final class ConvertDataModelWorkMode {
         }//end getDisplayName
 
         /*
-         * Inverse les valeurs des r�les lorsque non absorption
+         * Inverse les valeurs des rôles lorsque non absorption
          */
         private void invertRoleValues(DbORAssociationEnd arcEnd, DbORAssociationEnd frontEnd)
                 throws DbException {
@@ -1516,7 +1516,7 @@ final class ConvertDataModelWorkMode {
         }//end invertRoleValues
 
         /*
-         * Copie les valeurs des r�les lorsque absorption
+         * Copie les valeurs des rôles lorsque absorption
          */
         private void copyRoleValues(DbORAssociationEnd newEnd, DbORAssociationEnd originEnd)
                 throws DbException {
@@ -1525,7 +1525,7 @@ final class ConvertDataModelWorkMode {
         }//end copyRoleValues
 
         /*
-         * Copie les valeurs des r�les lorsque absorption
+         * Copie les valeurs des rôles lorsque absorption
          */
         private void copyRoleValues(DbORAssociationEnd newEnd, DbORAssociationEnd originEnd, int idx)
                 throws DbException {

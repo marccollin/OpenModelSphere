@@ -235,9 +235,9 @@ public class Orthogonalization {
         // foreach v of V {
         for (Vertex vertex : upwardPlaneStringGraph.vertexSet()) {
             /*
-             * l = out(v), m = median(l), Ss(lm)=�? ↑ �? if type(v)= crossing then if m =0 then
-             * Ss(l1)=�? →↑ �? else Ss(l0)=�? �?↑ �? else for 0 ≤ i<m { Ss(li)=�? ↑�?↑ �? } for m<i< |l| {
-             * Ss(li)=�? ↑→↑ �? }
+             * l = out(v), m = median(l), Ss(lm)=” ↑ ” if type(v)= crossing then if m =0 then
+             * Ss(l1)=” →↑ ” else Ss(l0)=” ←↑ ” else for 0 ≤ i<m { Ss(li)=” ↑←↑ ” } for m<i< |l| {
+             * Ss(li)=” ↑→↑ ” }
              */
         }
     }
@@ -253,10 +253,10 @@ public class Orthogonalization {
         // foreach v of V
         for (Vertex vertex : upwardPlaneStringGraph.vertexSet()) {
             /*
-             * l = in(v), m = median(l) if type(v)= crossing then if m =0 then Ss(l1)+=�? �? �? else
-             * Ss(l0)+=�? → �? else if type(v)= hypervertex then for 0 ≤ i<m do Ss(li)+=�? → �? for m<i<
-             * |l| do Ss(li)+=�? �? �? else for 0 ≤ i<m do Ss(li)+=�? →↑ �? for m<i< |l| do Ss(li)+=�? �?↑
-             * �?
+             * l = in(v), m = median(l) if type(v)= crossing then if m =0 then Ss(l1)+=” ← ” else
+             * Ss(l0)+=” → ” else if type(v)= hypervertex then for 0 ≤ i<m do Ss(li)+=” → ” for m<i<
+             * |l| do Ss(li)+=” ← ” else for 0 ≤ i<m do Ss(li)+=” →↑ ” for m<i< |l| do Ss(li)+=” ←↑
+             * ”
              */
         }
 
@@ -337,7 +337,7 @@ public class Orthogonalization {
     /*
      * After this assignment we perform bend stretching transformations to re- duce the number of
      * bends. A bend stretching transformation removes su- perﬂuous bends from an edge by assigning
-     * a new shape with less bends to it without changing the �?rst and last direction in the shape.
+     * a new shape with less bends to it without changing the first and last direction in the shape.
      * Table 4.1 shows all bend-stretching transformations. (Page 93)
      */
     /**
