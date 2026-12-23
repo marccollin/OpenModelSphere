@@ -41,6 +41,7 @@ import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -63,7 +64,8 @@ public class PhysicalNameDictionary {
         try {
             if (file.exists()) {
                 FileInputStream inFile = new FileInputStream(file);
-                BufferedReader reader = new BufferedReader(new InputStreamReader(inFile));
+                BufferedReader reader = new BufferedReader(new InputStreamReader(inFile,
+                        StandardCharsets.UTF_8));
                 String line = reader.readLine();
                 int lineNumber = 2;
                 if (validate)

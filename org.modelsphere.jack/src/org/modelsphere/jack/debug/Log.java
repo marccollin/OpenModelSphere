@@ -53,6 +53,7 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.Date;
 
 /**
@@ -305,7 +306,7 @@ public final class Log {
             logblock = logblock.concat(info + EOL);
             checkMaxSize(logblock.length() * 2); // *2 because length is amount of 16 bits unicode
             try {
-                stream.write(logblock.getBytes());
+                stream.write(logblock.getBytes(StandardCharsets.UTF_8));
             } catch (IOException e) {
                 running = false;
             }

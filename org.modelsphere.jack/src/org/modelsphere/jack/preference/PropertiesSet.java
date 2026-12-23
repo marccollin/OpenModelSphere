@@ -53,6 +53,7 @@ import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
@@ -104,7 +105,7 @@ public class PropertiesSet {
         int fileversion = 0;
         try {
             if (file.exists()) {
-                FileReader inFile = new FileReader(file);
+                FileReader inFile = new FileReader(file, StandardCharsets.UTF_8);
                 BufferedReader reader = new BufferedReader(inFile);
                 String line = reader.readLine();
                 while (line != null) {
@@ -153,7 +154,7 @@ public class PropertiesSet {
         try {
             if (!file.exists())
                 file.createNewFile();
-            FileWriter outFile = new FileWriter(file);
+            FileWriter outFile = new FileWriter(file, StandardCharsets.UTF_8);
 
             if (header != null && !header.isEmpty()) {
                 outFile.write(COMMENTS + EOL);

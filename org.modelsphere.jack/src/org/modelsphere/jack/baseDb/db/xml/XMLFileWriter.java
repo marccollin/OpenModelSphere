@@ -45,12 +45,13 @@ package org.modelsphere.jack.baseDb.db.xml;
 
 import java.io.FileWriter;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 
 class XMLFileWriter extends FileWriter implements XMLConstants, XMLWriter {
     private int currentIndent = 0;
 
     XMLFileWriter(String filename, boolean append) throws IOException {
-        super(filename, append);
+        super(filename, StandardCharsets.UTF_8, append); // must match the encoding declared in XMLBuilder
     }
 
     public void increaseIndent() {
