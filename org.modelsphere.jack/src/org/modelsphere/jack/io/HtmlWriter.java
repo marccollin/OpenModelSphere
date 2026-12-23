@@ -115,25 +115,25 @@ public class HtmlWriter extends Writer {
             setMapping('>', "&gt;"); // NOT LOCALIZABLE - HTML tag
             setMapping('<', "&lt;"); // NOT LOCALIZABLE - HTML tag
             setMapping('\"', "&quot;"); // NOT LOCALIZABLE - HTML tag
-            setMapping('�', "&copy;"); // NOT LOCALIZABLE - HTML tag
-            setMapping('�', "&reg;"); // NOT LOCALIZABLE - HTML tag
+            setMapping('©', "&copy;"); // NOT LOCALIZABLE - HTML tag
+            setMapping('®', "&reg;"); // NOT LOCALIZABLE - HTML tag
 
             // diacritical characters
-            setMapping('�', "&acirc;"); // NOT LOCALIZABLE - HTML tag
-            setMapping('�', "&agrave;"); // NOT LOCALIZABLE - HTML tag
-            setMapping('�', "&ccedil;"); // NOT LOCALIZABLE - HTML tag
+            setMapping('â', "&acirc;"); // NOT LOCALIZABLE - HTML tag
+            setMapping('à', "&agrave;"); // NOT LOCALIZABLE - HTML tag
+            setMapping('ç', "&ccedil;"); // NOT LOCALIZABLE - HTML tag
 
-            setMapping('�', "&ecirc;"); // NOT LOCALIZABLE - HTML tag
-            setMapping('�', "&egrave;"); // NOT LOCALIZABLE - HTML tag
-            setMapping('�', "&eacute;"); // NOT LOCALIZABLE - HTML tag
-            setMapping('�', "&euml;"); // NOT LOCALIZABLE - HTML tag
+            setMapping('ê', "&ecirc;"); // NOT LOCALIZABLE - HTML tag
+            setMapping('è', "&egrave;"); // NOT LOCALIZABLE - HTML tag
+            setMapping('é', "&eacute;"); // NOT LOCALIZABLE - HTML tag
+            setMapping('ë', "&euml;"); // NOT LOCALIZABLE - HTML tag
 
-            setMapping('�', "&icirc;"); // NOT LOCALIZABLE - HTML tag
-            setMapping('�', "&iuml;"); // NOT LOCALIZABLE - HTML tag
-            setMapping('�', "&ocirc;"); // NOT LOCALIZABLE - HTML tag
+            setMapping('î', "&icirc;"); // NOT LOCALIZABLE - HTML tag
+            setMapping('ï', "&iuml;"); // NOT LOCALIZABLE - HTML tag
+            setMapping('ô', "&ocirc;"); // NOT LOCALIZABLE - HTML tag
 
-            setMapping('�', "&ucirc;"); // NOT LOCALIZABLE - HTML tag
-            setMapping('�', "&ugrave;"); // NOT LOCALIZABLE - HTML tag
+            setMapping('û', "&ucirc;"); // NOT LOCALIZABLE - HTML tag
+            setMapping('ù', "&ugrave;"); // NOT LOCALIZABLE - HTML tag
 
             init = true;
         } // end if

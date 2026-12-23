@@ -215,10 +215,10 @@ public final class ToolTipsServices {
                 } else if (token.equals("\"")) {
                     text += QUOT;
                     charinline += 1;
-                } else if (token.equals("�")) {
+                } else if (token.equals("©")) {
                     text += COPY;
                     charinline += 1;
-                } else if (token.equals("�")) {
+                } else if (token.equals("®")) {
                     text += REG;
                     charinline += 1;
                 } else if (charinline >= MAX_CHAR_PER_LINE) { // NOT LOCALIZABLE

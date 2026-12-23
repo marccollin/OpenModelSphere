@@ -860,7 +860,7 @@ public final class AdtBox extends GraphicNode implements ActionInformation, SMSC
         String stereotypeName = null;
         DbSMSStereotype stereotype = semObject.getUmlStereotype();
         if (stereotype != null) {
-            stereotypeName = "�" + stereotype.getName() + "�"; // NOT
+            stereotypeName = "«" + stereotype.getName() + "»"; // NOT
             // LOCALIZABLE
         }
 
