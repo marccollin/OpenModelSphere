@@ -51,13 +51,13 @@ import javax.swing.*;
 import java.awt.*;
 import java.io.BufferedReader;
 import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.lang.reflect.Field;
 import java.net.URL;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Map;
 import java.util.Iterator;
@@ -208,7 +208,7 @@ public class LocaleMgr {
         //get the "locale.properties" file
         File file = getLocalePropertyFile();
 
-        FileWriter fileWriter = new FileWriter(file);
+        FileWriter fileWriter = new FileWriter(file, StandardCharsets.UTF_8);
         PrintWriter writer = new PrintWriter(fileWriter); //throws FileNotFoundException
 
         //write locale line
@@ -253,7 +253,7 @@ public class LocaleMgr {
         File file = getLocalePropertyFile();
 
         try {
-            BufferedReader reader = new BufferedReader(new FileReader(file)); //throws FileNotFoundException
+            BufferedReader reader = new BufferedReader(new FileReader(file, StandardCharsets.UTF_8)); //throws FileNotFoundException
             try {
                 g_header = reader.readLine(); //keep the header, and skip it
                 String line = reader.readLine(); //read the "Locale=en" line
@@ -267,7 +267,7 @@ public class LocaleMgr {
                 //cannot read "locale.properties" : just return null
             } //end try
 
-        } catch (FileNotFoundException ex) { // "locale.properties" does not exist yet
+        } catch (IOException ex) { // "locale.properties" does not exist yet
 
             //create "locale.properties" with current locale
             writeLocalePropertiesFile(file);
@@ -280,7 +280,7 @@ public class LocaleMgr {
     //create "locale.properties" with current locale
     private static void writeLocalePropertiesFile(File file) {
         try {
-            PrintWriter writer = new PrintWriter(new FileWriter(file));
+            PrintWriter writer = new PrintWriter(new FileWriter(file, StandardCharsets.UTF_8));
             g_locale = Locale.getDefault();
             String header = "#Specifies in which locale the application starts up."; //NOT LOCALIZABLE, language-independant
             writer.println(header);

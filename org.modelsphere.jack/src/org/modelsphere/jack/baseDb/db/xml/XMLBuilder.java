@@ -50,7 +50,7 @@ import org.modelsphere.jack.srtool.ApplicationContext;
 import java.io.IOException;
 
 public class XMLBuilder implements XMLConstants {
-    private static final String PROLOG = "<?xml version=\"1.0\" encoding=\"ISO-8859-1\" standalone=\"yes\"?>";
+    private static final String PROLOG = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>";
 
     public static final XMLBuilder singleton;
 

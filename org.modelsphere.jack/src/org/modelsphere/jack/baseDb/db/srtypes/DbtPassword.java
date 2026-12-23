@@ -46,6 +46,7 @@ package org.modelsphere.jack.baseDb.db.srtypes;
 import org.modelsphere.jack.baseDb.db.Db;
 import org.modelsphere.jack.baseDb.db.DbException;
 
+import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 
 public final class DbtPassword extends DbtAbstract {
@@ -67,7 +68,7 @@ public final class DbtPassword extends DbtAbstract {
     }
 
     public DbtPassword(String password) {
-        encrypted = shaDigest.digest(password.getBytes());
+        encrypted = shaDigest.digest(password.getBytes(StandardCharsets.UTF_8));
     }
 
     // Called by duplicate() method; must duplicate recursively all the

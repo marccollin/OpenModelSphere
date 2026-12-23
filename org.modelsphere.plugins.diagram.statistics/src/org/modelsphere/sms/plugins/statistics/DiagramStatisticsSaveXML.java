@@ -57,12 +57,13 @@ import javax.swing.filechooser.FileFilter;
 import java.awt.*;
 import java.io.File;
 import java.io.FileWriter;
+import java.nio.charset.StandardCharsets;
 import java.text.MessageFormat;
 import java.util.List;
 
 public class DiagramStatisticsSaveXML {
 
-    private static final String PROLOG = "<?xml version=\"1.0\" encoding=\"ISO-8859-1\" standalone=\"yes\"?>";
+    private static final String PROLOG = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>";
     private static final String SELECT = LocaleMgr.screen.getString("Select");
     private static final String SELECT_OUTPUT_DIR = LocaleMgr.message
             .getString("SelectAnOutputDirectory");
@@ -132,7 +133,7 @@ public class DiagramStatisticsSaveXML {
 
                 String filename = selectedFile.getName();
                 File file = new File(selectedFile.getParentFile().getAbsolutePath(), filename);
-                FileWriter filewriter = new FileWriter(file);
+                FileWriter filewriter = new FileWriter(file, StandardCharsets.UTF_8); // must match PROLOG encoding
                 filewriter.write(PROLOG);
 
                 ////
