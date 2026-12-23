@@ -71,6 +71,12 @@ val copyPlugins by tasks.registering(Copy::class) {
     val ansiForwardProject = project(":org.modelsphere.plugins.ansi_forward")
     val ansiToolkitProject = project(":org.modelsphere.plugins.ansi_forward_toolkit")
 
+    // La tache "dist" de chaque plugin remplit org.modelsphere.sms/plugins/ (dossier genere, non versionne)
+    dependsOn(
+        rootProject.subprojects
+            .filter { ".plugins" in it.name && it.buildFile.exists() || it.name == "repository_functions" }
+            .map { "${it.path}:dist" }
+    )
     dependsOn(
         ":org.modelsphere.plugins.ansi_forward:jar",
         ":org.modelsphere.plugins.ansi_forward_toolkit:jar"

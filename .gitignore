@@ -2,3 +2,4 @@ build/
 .gradle/
 .idea/
 *.class
+/org.modelsphere.sms/plugins/
