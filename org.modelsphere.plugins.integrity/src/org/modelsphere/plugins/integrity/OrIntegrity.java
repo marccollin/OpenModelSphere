@@ -642,7 +642,7 @@ public final class OrIntegrity extends AbstractORIntegrity {
     }
 
     /**
-     * R�gle : Une colonne faisant partie d'une cl� primaire ou unique doit �tre NON NUL
+     * Règle : Une colonne faisant partie d'une clé primaire ou unique doit être NON NUL
      */
     private void verifyPKUKColumnsNullity(List aList, StringBuffer buffer) throws DbException {
         for (Object o : aList) {
@@ -699,7 +699,7 @@ public final class OrIntegrity extends AbstractORIntegrity {
     }
 
     /**
-     * Association ternaire avec une d�pendance
+     * Association ternaire avec une dépendance
      */
     protected void verifyTernaryRelationWithDependence(List aList, StringBuffer buffer)
             throws DbException {
@@ -725,7 +725,7 @@ public final class OrIntegrity extends AbstractORIntegrity {
     }
 
     /**
-     * Association binaire avec d�pendance sur plus d'un arc
+     * Association binaire avec dépendance sur plus d'un arc
      */
     protected void verifyBinaryRelationWithTooManyDependence(List aList, StringBuffer buffer)
             throws DbException {
@@ -752,7 +752,7 @@ public final class OrIntegrity extends AbstractORIntegrity {
     }
 
     /**
-     * Association binaire avec d�pendance sur une relation r�cursive
+     * Association binaire avec dépendance sur une relation récursive
      */
     protected void verifyBinaryRecursiveWithDependence(List aList, StringBuffer buffer)
             throws DbException {
@@ -819,7 +819,7 @@ public final class OrIntegrity extends AbstractORIntegrity {
     }
 
     /**
-     * Arc avec une d�pendance et dont la multiplicité n'est pas 1,1
+     * Arc avec une dépendance et dont la multiplicité n'est pas 1,1
      */
     protected void verifyArcWithDependenceNotExactlyOne(List aList, StringBuffer buffer)
             throws DbException {
@@ -836,7 +836,7 @@ public final class OrIntegrity extends AbstractORIntegrity {
     }
 
     /**
-     * R�gle : V�rification de la navigabilité des rôles de relations binaires
+     * Règle : Vérification de la navigabilité des rôles de relations binaires
      */
     private void verifyNavigability(List aList, StringBuffer buffer) throws DbException {
         for (Object o : aList) {
@@ -909,7 +909,7 @@ public final class OrIntegrity extends AbstractORIntegrity {
                     DbEnumeration depEnum = firstEnd.getDependentConstraints().elements();
                     while (depEnum.hasMoreElements()) {
                         DbORPrimaryUnique key = (DbORPrimaryUnique) depEnum.nextElement();
-                        //  pas de colonne et oppos� Max N
+                        //  pas de colonne et opposé Max N
                         if ((key.getColumns().size() == 0) && (oppositeEndMult.isMaxN())) {
                             modelIntegrityReport.printError(ER_IX_DEP_ALONE_WITH_OPPOSITE_MAXN,
                                     buffer, arc, true);
@@ -924,7 +924,7 @@ public final class OrIntegrity extends AbstractORIntegrity {
                     DbEnumeration depEnum = secondEnd.getDependentConstraints().elements();
                     while (depEnum.hasMoreElements()) {
                         DbORPrimaryUnique key = (DbORPrimaryUnique) depEnum.nextElement();
-                        // pas de colonne et oppos� Max N
+                        // pas de colonne et opposé Max N
 
                         if ((key.getColumns().size() == 0) && (oppositeEndMult.isMaxN())) {
                             modelIntegrityReport.printError(ER_IX_DEP_ALONE_WITH_OPPOSITE_MAXN,
@@ -968,7 +968,7 @@ public final class OrIntegrity extends AbstractORIntegrity {
                     DbEnumeration depEnum = firstEnd.getDependentConstraints().elements();
                     while (depEnum.hasMoreElements()) {
                         DbORPrimaryUnique key = (DbORPrimaryUnique) depEnum.nextElement();
-                        //  avec colonne et oppos� Max 1
+                        //  avec colonne et opposé Max 1
                         if ((key.getColumns().size() > 0) && (!oppositeEndMult.isMaxN())) {
                             modelIntegrityReport.printError(ER_IX_DEP_NOT_ALONE_WITH_OPPOSITE_MAX1,
                                     buffer, arc, true);
@@ -983,7 +983,7 @@ public final class OrIntegrity extends AbstractORIntegrity {
                     DbEnumeration depEnum = secondEnd.getDependentConstraints().elements();
                     while (depEnum.hasMoreElements()) {
                         DbORPrimaryUnique key = (DbORPrimaryUnique) depEnum.nextElement();
-                        //  avec colonne et oppos� Max 1                          
+                        //  avec colonne et opposé Max 1                          
                         if ((key.getColumns().size() > 0) && (!oppositeEndMult.isMaxN())) {
                             modelIntegrityReport.printError(ER_IX_DEP_NOT_ALONE_WITH_OPPOSITE_MAX1,
                                     buffer, arc, true);
@@ -1132,7 +1132,7 @@ public final class OrIntegrity extends AbstractORIntegrity {
         return false;
     }
 
-    //fin M�thodes de corrections des DataModel
+    //fin Méthodes de corrections des DataModel
 
     private String[] getReportMessages() {
         String[] integMsgs = null;

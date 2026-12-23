@@ -273,7 +273,7 @@ public class HtmlWriter extends Writer {
         try {
             // test HTML buffer
             HtmlWriter htmlBuffer = new HtmlWriter();
-            htmlBuffer.write("//symbols:  ���\n"); // NOT LOCALIZABLE, unit test
+            htmlBuffer.write("//symbols:  éàï\n"); // NOT LOCALIZABLE, unit test
             htmlBuffer.write("if (i < 0) {.."); // NOT LOCALIZABLE, unit test
             String htmlText = htmlBuffer.toString();
             System.out.println(htmlText);
@@ -281,7 +281,7 @@ public class HtmlWriter extends Writer {
             // test HTML file
             HtmlWriter htmlFileWriter = new HtmlWriter(new java.io.FileWriter("index.html")); // NOT LOCALIZABLE, unit test
             htmlFileWriter.write("<html><body>"); // NOT LOCALIZABLE, unit test
-            htmlFileWriter.write("//symbols:  ���\n"); // NOT LOCALIZABLE, unit
+            htmlFileWriter.write("//symbols:  éàï\n"); // NOT LOCALIZABLE, unit
             // test
             htmlFileWriter.write("if (i < 0) {.."); // NOT LOCALIZABLE, unit
             // test

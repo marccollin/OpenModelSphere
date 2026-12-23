@@ -848,7 +848,7 @@ public final class AdtBox extends GraphicNode implements ActionInformation, SMSC
             val = ((DbOOMethod) member).isAbstract();
         else if (member instanceof DbOOClass)
             val = ((DbOOClass) member).isAbstract();
-        // GP: Que doit-on faire si abstract ne s'applique pas � Constructeur???
+        // GP: Que doit-on faire si abstract ne s'applique pas à Constructeur???
 
         Boolean b1 = (Boolean) adtGO.find(DbOOStyle.fOojv_abstractModifierDisplayed);
         Boolean b2 = (Boolean) adtGO.find(DbOOStyle.fOojv_nonAbstractModifierDisplayed);
@@ -1384,7 +1384,7 @@ public final class AdtBox extends GraphicNode implements ActionInformation, SMSC
 
         // bean Session or Entity
         /*
-         * 16 oct 2001 Les attributs li�s aux Java Bean on �t� d�truits if( semObj instanceof
+         * 16 oct 2001 Les attributs liés aux Java Bean on été détruits if( semObj instanceof
          * DbJVClass ) { JVEJBType ejbtype = ((DbJVClass)semObj).getEjbType(); if (ejbtype != null){
          * if (ejbtype.getValue() == JVEJBType.ENTITY) addToCompositeElements(compositeElements,
          * (DbtPrefix)adtGO.find(DbOOStyle.fOojv_entityBeanClassPrefix)); else

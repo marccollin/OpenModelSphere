@@ -228,14 +228,14 @@ public class DbFindDialog extends JDialog implements ActionListener, TestableWin
         // VK_ENTER sert a
         // faire disparaitre le popup du combo s'il est visible. Le combo ne
         // devrait pas
-        // consommer l'�v�nement du VK_ENTER si son popup n'est pas visible. On
+        // consommer l'événement du VK_ENTER si son popup n'est pas visible. On
         // attend pour
-        // r�gler ca ... Sun ont le temps de corriger ce pb d'ici la livraison
+        // régler ca ... Sun ont le temps de corriger ce pb d'ici la livraison
         // de l'outil
-        // mrd. Si non corrig�, faudra v�rifier via combo.isPopupVisible() avant
-        // de d�clancher
+        // mrd. Si non corrigé, faudra vérifier via combo.isPopupVisible() avant
+        // de déclancher
         // l'action du VK_ENTER que l'on veut avoir pour ne pas courcircuiter la
-        // s�lection
+        // sélection
         // standard dans le combo.
         /*
          * combo.getEditor().getEditorComponent().addKeyListener(new KeyAdapter(){ public void
