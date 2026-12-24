@@ -35,6 +35,16 @@ Il y a des erreurs à l'occassion en console, mais je n'ai pas été en mesure d
 
 L'application peut être lancé via le module distribution avec la tache run.
 
+## Tests
+
+- `./gradlew build` compile tout, lance les tests unitaires et vérifie qu'aucun fichier source
+  ne contient de caractère abîmé par une conversion d'encodage. Aucun écran n'est nécessaire.
+- `./gradlew :org.modelsphere.distribution:uiTest` démarre la vraie application, charge tous les plugins,
+  ouvre, enregistre et rouvre les modèles d'exemple, dessine leurs diagrammes et génère du SQL.
+  Un écran est nécessaire : l'application s'affiche quelques secondes. Sans écran, utiliser `xvfb-run`.
+
+GitHub Actions lance les deux à chaque push.
+
 ## Profilage du demarrage des plugins
 
 Ajouter `-Dmodelsphere.plugins.timing=true` aux options JVM de l'application

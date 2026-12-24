@@ -226,3 +226,55 @@ val copyTargets by tasks.registering(Sync::class) {
 tasks.named("jarApp") {
     dependsOn(copyTargets)
 }
+
+// ─────────────────────────────────────────────────────────────
+// Tests de l'application complete (tache uiTest)
+// Demande un ecran, reel ou virtuel (Xvfb) : ne fait pas partie de "check"
+// ─────────────────────────────────────────────────────────────
+val uiTestSources = sourceSets.create("uiTest") {
+    java.setSrcDirs(listOf("uiTest"))
+}
+configurations[uiTestSources.implementationConfigurationName].extendsFrom(configurations.testImplementation.get(), configurations.implementation.get())
+configurations[uiTestSources.runtimeOnlyConfigurationName].extendsFrom(configurations.testRuntimeOnly.get())
+
+// Copie de travail : l'application ecrit dans son dossier de demarrage
+val prepareUiTest by tasks.registering(Sync::class) {
+    dependsOn(copyPlugins, copyTargets)
+    from(layout.buildDirectory.dir("distribution/OpenModelSphere-3.2/plugins")) { into("plugins") }
+    from(layout.buildDirectory.dir("distribution/OpenModelSphere-3.2/targets")) { into("targets") }
+    from("examples") { into("examples") }
+    into(layout.buildDirectory.dir("uiTest/app"))
+}
+
+tasks.register<Test>("uiTest") {
+    description = "Demarre l'application et teste les plugins, les modeles d'exemple et les diagrammes"
+    group = "verification"
+    dependsOn(prepareUiTest)
+    testClassesDirs = uiTestSources.output.classesDirs
+    classpath = uiTestSources.runtimeClasspath
+    useJUnitPlatform()
+
+    val app = layout.buildDirectory.dir("uiTest/app").get().asFile
+    val home = layout.buildDirectory.dir("uiTest/home").get().asFile
+    workingDir = app
+    maxHeapSize = "1g"
+    systemProperty("user.home", home)
+    systemProperty("user.language", "en")
+    systemProperty("user.country", "US")
+    jvmArgs(
+        "-Xss16m",
+        "--add-opens=java.base/java.lang=ALL-UNNAMED",
+        "--add-opens=java.base/java.lang.reflect=ALL-UNNAMED",
+        "--add-opens=java.base/java.io=ALL-UNNAMED",
+        "--add-opens=java.base/java.util=ALL-UNNAMED",
+        "--add-opens=java.base/java.util.jar=ALL-UNNAMED",
+        "--add-opens=java.desktop/java.awt=ALL-UNNAMED",
+        "--add-opens=java.desktop/javax.swing=ALL-UNNAMED",
+        "--add-exports=java.desktop/sun.awt.shell=ALL-UNNAMED"
+    )
+    outputs.upToDateWhen { false }
+    doFirst {
+        home.deleteRecursively()
+        home.mkdirs()
+    }
+}
